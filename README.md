@@ -2,13 +2,17 @@
 
 Chat moderation plugin for **Spigot / Paper 1.21.11** (Java 21): anti-spam, word filter, temporary and permanent mutes that survive restarts, global chat control and staff bypass.
 
-## Build
+## Build and test
 
 ```bash
-mvn clean package
+mvn clean verify
 # -> target/ChatModeration-1.0.0.jar  (copy to your server's plugins/ folder)
 ```
 Requires JDK 21 and Maven. The Paper API is pulled from `repo.papermc.io`.
+
+Run `mvn test` to check duration parsing without starting a Minecraft server. GitHub Actions runs `mvn verify` for pushes and pull requests.
+
+To try the plugin, copy the JAR from `target/` to the server's `plugins/` folder and restart. Edit the generated `plugins/ChatModeration/config.yml` to change the chat rules or messages. The repository includes the [default configuration](src/main/resources/config.yml).
 
 ## Commands
 
@@ -43,7 +47,9 @@ src/main/java/dev/chatmoderation/
   Settings.java / Messages.java       config access
   command/                    Mute, Unmute, MuteCheck, ClearChat, Chat
   util/                       DurationUtil, WordFilter, PlayerChatData (no Bukkit dependency)
-src/main/resources/plugin.yml, config.yml
+src/main/resources/           plugin metadata and default configuration
+src/test/java/                automated tests
+.github/workflows/            GitHub Actions build
 ```
 
 ## Test / demo checklist (for the video, 2 players)
